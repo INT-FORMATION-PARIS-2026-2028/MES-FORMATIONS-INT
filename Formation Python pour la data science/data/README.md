@@ -10,6 +10,7 @@ Les identifiants (`id_client`, `id_produit`, `id_commande`, `id_magasin`) sont p
 | `ressources_humaines.xlsx` | Excel, 3 feuilles | `Employes` (120), `Objectifs_2025` (CA objectif mensuel par magasin), `Magasins` |
 | `livraisons.txt` | Fichier plat à largeur fixe | ~1 000 livraisons des commandes web/mobile |
 | `sessions_web.json` | JSON imbriqué, UTF-8 | 600 sessions de navigation sur le site 2025 (appareil, localisation, liste des pages vues, achat) |
+| `catalogue_boutique.html` | Page HTML | Page catalogue du site, pour le web scraping : 27 fiches produits, tableau des 10 magasins, 20 avis clients |
 
 ## Charger la base MySQL
 ```bash
@@ -57,6 +58,29 @@ pages = pd.json_normalize(contenu["sessions"], record_path="pages",
                           meta=["id_session", "id_client", "source", ["appareil", "type"]])
 ```
 
+### Web scraping de la page HTML
+```python
+from bs4 import BeautifulSoup   # pip install beautifulsoup4 lxml
+
+with open("data/catalogue_boutique.html", encoding="utf-8") as f:
+    soup = BeautifulSoup(f, "html.parser")
+
+produits = []
+for carte in soup.select("article.produit"):
+    note = carte.select_one(".note")
+    produits.append({
+        "id_produit": int(carte["data-id"]),
+        "nom": carte.select_one(".nom").get_text(strip=True),
+        "categorie": carte["data-categorie"],
+        "prix": carte.select_one(".prix").get_text(strip=True),
+        "note": float(note["data-note"]) if note else None,
+        "stock": carte.select_one(".stock").get_text(strip=True),
+    })
+produits = pd.DataFrame(produits)
+
+magasins = pd.read_html("data/catalogue_boutique.html", attrs={"id": "table-magasins"})[0]  # les <table> se lisent directement
+```
+
 ### Structure du fichier plat `livraisons.txt`
 | Colonne | Positions | Largeur | Remarque |
 |---|---|---|---|
@@ -75,6 +99,8 @@ pages = pd.json_normalize(contenu["sessions"], record_path="pages",
 - **Base MySQL** : emails et dates de naissance manquants (`NULL`) chez certains clients, `id_magasin` NULL pour les commandes hors magasin, commandes `Annulée` à exclure du CA.
 - **livraisons.txt** : dates en `AAAAMMJJ` à convertir, dates de livraison vides.
 - **sessions_web.json** : structure imbriquée à aplatir, `id_client` à `null` (visiteurs anonymes), `montant_panier` à `null` sans achat, `id_produit` présent seulement sur les pages produit.
+
+- **catalogue_boutique.html** : prix au format texte français (`1 199,00 €`) à convertir en nombre, prix promo + prix barré sur certains produits, produits sans avis (pas de balise `.note`), stock en texte (`Plus que 3 en stock`), surface `120 m²` et dates d'ouverture en toutes lettres (`4 mars 2022`) dans le tableau des magasins.
 
 ## Idées d'analyses
 - CA par mois / catégorie / canal / région (`v_ventes`), marge avec `cout_achat`

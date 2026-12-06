@@ -1,0 +1,2 @@
+Thème commun : une enseigne fictive de vente multicanal (web, magasin, appli mobile), 10 magasins en France, années 2024-2025.
+Les identifiants (`id_client`, `id_produit`, `id_commande`, `id_magasin`) sont partagés entre les fichiers : on peut faire des jointures.

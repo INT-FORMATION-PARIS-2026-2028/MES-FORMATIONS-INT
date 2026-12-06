@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Boutique Formation - Catalogue</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f6f6f6; color: #222; }
+    header, footer { background: #1e3a5f; color: #fff; padding: 16px 32px; }
+    header a, footer a { color: #fff; margin-right: 16px; }
+    main { padding: 24px 32px; }
+    .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+    .produit { background: #fff; border-radius: 8px; padding: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+    .produit img { width: 100%; height: 120px; background: #ddd; object-fit: cover; }
+    .prix { font-size: 1.2em; font-weight: bold; }
+    .promo { color: #c0392b; }
+    .prix-barre { text-decoration: line-through; color: #888; }
+    .badge { background: #c0392b; color: #fff; border-radius: 4px; padding: 2px 6px; font-size: .8em; }
+    .note { color: #f39c12; display: inline; }
+    .rupture { color: #c0392b; } .faible { color: #e67e22; } .en-stock { color: #27ae60; }
+    table { border-collapse: collapse; width: 100%; background: #fff; }
+    th, td { border: 1px solid #ccc; padding: 6px 10px; text-align: left; }
+    th { background: #1e3a5f; color: #fff; }
+    .avis { background: #fff; margin-bottom: 8px; padding: 8px 12px; border-radius: 6px; list-style: none; }
+    .achat-verifie { color: #27ae60; font-size: .8em; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Boutique Formation</h1>
+    <nav id="menu">
+      <a href="index.html">Accueil</a>
+      <a href="categorie.html?id=1" class="lien-categorie">Informatique</a>
+      <a href="categorie.html?id=2" class="lien-categorie">Téléphonie</a>
+      <a href="categorie.html?id=3" class="lien-categorie">Maison</a>
+      <a href="categorie.html?id=4" class="lien-categorie">Sport</a>
+      <a href="categorie.html?id=5" class="lien-categorie">Livres</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="catalogue">
+      <h2>Notre catalogue (27 produits)</h2>
+      <div class="grille">
+      <article class="produit" data-id="1" data-categorie="Informatique">
+        <img src="images/produit_1.jpg" alt="Ordinateur portable 14&quot;">
+        <h3 class="nom"><a href="produit.html?id=1">Ordinateur portable 14&quot;</a></h3>
+        <p class="categorie">Informatique</p>
+        <div class="bloc-prix"><span class="prix">749,00 €</span></div>
+        <div class="note" data-note="4.5" title="4.5 sur 5">★★★★☆</div><span class="nb-avis">(239 avis)</span>
+        <p class="stock en-stock">En stock</p>
+      </article>
+      <article class="produit" data-id="2" data-categorie="Informatique">
+        <img src="images/produit_2.jpg" alt="Ordinateur portable 16&quot;">
+        <h3 class="nom"><a href="produit.html?id=2">Ordinateur portable 16&quot;</a></h3>
+        <p class="categorie">Informatique</p>
+        <div class="bloc-prix"><span class="prix">1 199,00 €</span></div>
+        <div class="note" data-note="3.2" title="3.2 sur 5">★★★☆☆</div><span class="nb-avis">(51 avis)</span>
+        <p class="stock en-stock">En stock</p>
+      </article>
+      <article class="produit" data-id="3" data-categorie="Informatique">
+        <img src="images/produit_3.jpg" alt="Écran 27&quot;">
+        <h3 class="nom"><a href="produit.html?id=3">Écran 27&quot;</a></h3>
+        <p class="categorie">Informatique</p>
+        <div class="bloc-prix"><span class="prix">279,00 €</span></div>
+        <div class="note" data-note="3.2" title="3.2 sur 5">★★★☆☆</div><span class="nb-avis">(206 avis)</span>
+        <p class="stock faible">Plus que 3 en stock</p>
+      </article>
+      <article class="produit" data-id="4" data-categorie="Informatique">
+        <img src="images/produit_4.jpg" alt="Clavier mécanique">
+        <h3 class="nom"><a href="produit.html?id=4">Clavier mécanique</a></h3>
+        <p class="categorie">Informatique</p>
+        <div class="bloc-prix"><span class="prix">89,00 €</span></div>
+        <span class="nb-avis">Aucun avis</span>
+        <p class="stock en-stock">En stock</p>
+      </article>
+      <article class="produit" data-id="5" data-categorie="Informatique">
+        <img src="images/produit_5.jpg" alt="Souris sans fil">
+        <h3 class="nom"><a href="produit.html?id=5">Souris sans fil</a></h3>
+        <p class="categorie">Informatique</p>
+        <div class="bloc-prix"><span class="prix">29,00 €</span></div>
+        <div class="note" data-note="4.2" title="4.2 sur 5">★★★★☆</div><span class="nb-avis">(192 avis)</span>
+        <p class="stock en-stock">En stock</p>
+      </article>
+      <article class="produit" data-id="6" data-categorie="Informatique">
+        <img src="images/produit_6.jpg" alt="Disque SSD 1To">
+        <h3 class="nom"><a href="produit.html?id=6">Disque SSD 1To</a></h3>
+        <p class="categorie">Informatique</p>
+        <div class="bloc-prix"><span class="prix promo">79,20 €</span> <span class="prix-barre">99,00 €</span> <span class="badge">-20%</span></div>
+        <div class="note" data-note="2.9" title="2.9 sur 5">★★★☆☆</div><span class="nb-avis">(19 avis)</span>
+        <p class="stock en-stock">En stock</p>
+      </article>
+      <article class="produit" data-id="7" data-categorie="Informatique">
+        <img src="images/produit_7.jpg" alt="Webcam HD">
+        <h3 class="nom"><a href="produit.html?id=7">Webcam HD</a></h3>
+        <p class="categorie">Informatique</p>
+        <div class="bloc-prix"><span class="prix promo">47,20 €</span> <span class="prix-barre">59,00 €</span> <span class="badge">-20%</span></div>
+        <div class="note" data-note="3.8" title="3.8 sur 5">★★★★☆</div><span class="nb-avis">(202 avis)</span>
+        <p class="stock en-stock">En stock</p>
+      </article>
+      <article class="produit" data-id="8" data-categorie="Téléphonie">
+        <img src="images/produit_8.jpg" alt="Smartphone A">
+        <h3 class="nom"><a href="produit.html?id=8">Smartphone A</a></h3>
+        <p class="categorie">Téléphonie</p>
+        <div class="bloc-prix"><span class="prix">399,00 €</span></div>
+        <div class="note" data-note="3.3" title="3.3 sur 5">★★★☆☆</div><span class="nb-avis">(135 avis)</span>
+        <p class="stock en-stock">En stock</p>
+      </article>
+      <article class="produit" data-id="9" data-categorie="Téléphonie">
+        <img src="images/produit_9.jpg" alt="Smartphone Pro">
+        <h3 class="nom"><a href="produit.html?id=9">Smartphone Pro</a></h3>
+        <p class="categorie">Téléphonie</p>
+        <div class="bloc-prix"><span class="prix promo">879,20 €</span> <span class="prix-barre">1 099,00 €</span> <span class="badge">-20%</span></div>
+        <div class="note" data-note="4.2" title="4.2 sur 5">★★★★☆</div><span class="nb-avis">(120 avis)</span>
+        <p class="stock en-stock">En stock</p>
+      </article>
+      <article class="produit" data-id="10" data-categorie="Téléphonie">
+        <img src="images/produit_10.jpg" alt="Coque protection">
+        <h3 class="nom"><a href="produit.html?id=10">Coque protection</a></h3>
+        <p class="categorie">Téléphonie</p>
+        <div class="bloc-prix"><span class="prix">19,00 €</span></div>
+        <div class="note" data-note="4.6" title="4.6 sur 5">★★★★★</div><span class="nb-avis">(241 avis)</span>
+        <p class="stock faible">Plus que 22 en stock</p>
+      </article>
+      <article class="produit" data-id="11" data-categorie="Téléphonie">
+        <img src="images/produit_11.jpg" alt="Chargeur rapide">
+        <h3 class="nom"><a href="produit.html?id=11">Chargeur rapide</a></h3>
+        <p class="categorie">Téléphonie</p>
+        <div class="bloc-prix"><span class="prix">25,00 €</span></div>
+        <div class="note" data-note="3.9" title="3.9 sur 5">★★★★☆</div><span class="nb-avis">(61 avis)</span>
+        <p class="stock en-stock">En stock</p>
+      </article>
+      <article class="produit" data-id="12" data-categorie="Téléphonie">
+        <img src="images/produit_12.jpg" alt="Écouteurs Bluetooth">
+        <h3 class="nom"><a href="produit.html?id=12">Écouteurs Bluetooth</a></h3>
+        <p class="categorie">Téléphonie</p>
+        <div class="bloc-prix"><span class="prix promo">71,10 €</span> <span class="prix-barre">79,00 €</span> <span class="badge">-10%</span></div>
+        <div class="note" data-note="3.0" title="3.0 sur 5">★★★☆☆</div><span class="nb-avis">(105 avis)</span>
+        <p class="stock en-stock">En stock</p>
+      </article>
+      <article class="produit" data-id="13" data-categorie="Maison">
+        <img src="images/produit_13.jpg" alt="Aspirateur robot">
+        <h3 class="nom"><a href="produit.html?id=13">Aspirateur robot</a></h3>
+        <p class="categorie">Maison</p>
+        <div class="bloc-prix"><span class="prix promo">239,20 €</span> <span class="prix-barre">299,00 €</span> <span class="badge">-20%</span></div>
+        <div class="note" data-note="4.3" title="4.3 sur 5">★★★★☆</div><span class="nb-avis">(219 avis)</span>
+        <p class="stock en-stock">En stock</p>
+      </article>
+      <article class="produit" data-id="14" data-categorie="Maison">
+        <img src="images/produit_14.jpg" alt="Cafetière expresso">
+        <h3 class="nom"><a href="produit.html?id=14">Cafetière expresso</a></h3>
+        <p class="categorie">Maison</p>
+        <div class="bloc-prix"><span class="prix promo">151,20 €</span> <span class="prix-barre">189,00 €</span> <span class="badge">-20%</span></div>
+        <div class="note" data-note="3.7" title="3.7 sur 5">★★★★☆</div><span class="nb-avis">(184 avis)</span>
+        <p class="stock en-stock">En stock</p>
+      </article>
+      <article class="produit" data-id="15" data-categorie="Maison">
+        <img src="images/produit_15.jpg" alt="Bouilloire">
+        <h3 class="nom"><a href="produit.html?id=15">Bouilloire</a></h3>
+        <p class="categorie">Maison</p>
+        <div class="bloc-prix"><span class="prix promo">35,10 €</span> <span class="prix-barre">39,00 €</span> <span class="badge">-10%</span></div>
+        <div class="note" data-note="3.4" title="3.4 sur 5">★★★☆☆</div><span class="nb-avis">(175 avis)</span>
+        <p class="stock en-stock">En stock</p>
+      </article>
+      <article class="produit" data-id="16" data-categorie="Maison">
+        <img src="images/produit_16.jpg" alt="Lampe de bureau">
+        <h3 class="nom"><a href="produit.html?id=16">Lampe de bureau</a></h3>
+        <p class="categorie">Maison</p>
+        <div class="bloc-prix"><span class="prix promo">38,25 €</span> <span class="prix-barre">45,00 €</span> <span class="badge">-15%</span></div>
+        <span class="nb-avis">Aucun avis</span>
+        <p class="stock en-stock">En stock</p>
+      </article>
+      <article class="produit" data-id="17" data-categorie="Maison">
+        <img src="images/produit_17.jpg" alt="Purificateur d&#x27;air">
+        <h3 class="nom"><a href="produit.html?id=17">Purificateur d&#x27;air</a></h3>
+        <p class="categorie">Maison</p>
+        <div class="bloc-prix"><span class="prix">159,00 €</span></div>
+        <div class="note" data-note="3.2" title="3.2 sur 5">★★★☆☆</div><span class="nb-avis">(122 avis)</span>
+        <p class="stock en-stock">En stock</p>
+      </article>
+      <article class="produit" data-id="18" data-categorie="Sport">
+        <img src="images/produit_18.jpg" alt="Tapis de yoga">
+        <h3 class="nom"><a href="produit.html?id=18">Tapis de yoga</a></h3>
+        <p class="categorie">Sport</p>
+        <div class="bloc-prix"><span class="prix">25,00 €</span></div>
+        <div class="note" data-note="5.0" title="5.0 sur 5">★★★★★</div><span class="nb-avis">(51 avis)</span>
+        <p class="stock en-stock">En stock</p>
+      </article>
+      <article class="produit" data-id="19" data-categorie="Sport">
+        <img src="images/produit_19.jpg" alt="Haltères 2x5kg">
+        <h3 class="nom"><a href="produit.html?id=19">Haltères 2x5kg</a></h3>
+        <p class="categorie">Sport</p>
+        <div class="bloc-prix"><span class="prix">49,00 €</span></div>
+        <div class="note" data-note="3.1" title="3.1 sur 5">★★★☆☆</div><span class="nb-avis">(101 avis)</span>
+        <p class="stock en-stock">En stock</p>
+      </article>
+      <article class="produit" data-id="20" data-categorie="Sport">
+        <img src="images/produit_20.jpg" alt="Vélo d&#x27;appartement">
+        <h3 class="nom"><a href="produit.html?id=20">Vélo d&#x27;appartement</a></h3>
+        <p class="categorie">Sport</p>
+        <div class="bloc-prix"><span class="prix">349,00 €</span></div>
+        <div class="note" data-note="4.7" title="4.7 sur 5">★★★★★</div><span class="nb-avis">(72 avis)</span>
+        <p class="stock en-stock">En stock</p>
+      </article>
+      <article class="produit" data-id="21" data-categorie="Sport">
+        <img src="images/produit_21.jpg" alt="Montre connectée">
+        <h3 class="nom"><a href="produit.html?id=21">Montre connectée</a></h3>
+        <p class="categorie">Sport</p>
+        <div class="bloc-prix"><span class="prix">199,00 €</span></div>
+        <div class="note" data-note="2.8" title="2.8 sur 5">★★★☆☆</div><span class="nb-avis">(229 avis)</span>
+        <p class="stock en-stock">En stock</p>
+      </article>
+      <article class="produit" data-id="22" data-categorie="Sport">
+        <img src="images/produit_22.jpg" alt="Gourde isotherme">
+        <h3 class="nom"><a href="produit.html?id=22">Gourde isotherme</a></h3>
+        <p class="categorie">Sport</p>
+        <div class="bloc-prix"><span class="prix promo">19,80 €</span> <span class="prix-barre">22,00 €</span> <span class="badge">-10%</span></div>
+        <div class="note" data-note="2.9" title="2.9 sur 5">★★★☆☆</div><span class="nb-avis">(28 avis)</span>
+        <p class="stock en-stock">En stock</p>
+      </article>
+      <article class="produit" data-id="23" data-categorie="Livres">
+        <img src="images/produit_23.jpg" alt="Python pour les nuls">
+        <h3 class="nom"><a href="produit.html?id=23">Python pour les nuls</a></h3>
+        <p class="categorie">Livres</p>
+        <div class="bloc-prix"><span class="prix promo">21,25 €</span> <span class="prix-barre">25,00 €</span> <span class="badge">-15%</span></div>
+        <div class="note" data-note="4.1" title="4.1 sur 5">★★★★☆</div><span class="nb-avis">(200 avis)</span>
+        <p class="stock en-stock">En stock</p>
+      </article>
+      <article class="produit" data-id="24" data-categorie="Livres">
+        <img src="images/produit_24.jpg" alt="Data Science en pratique">
+        <h3 class="nom"><a href="produit.html?id=24">Data Science en pratique</a></h3>
+        <p class="categorie">Livres</p>
+        <div class="bloc-prix"><span class="prix">39,00 €</span></div>
+        <div class="note" data-note="3.0" title="3.0 sur 5">★★★☆☆</div><span class="nb-avis">(22 avis)</span>
+        <p class="stock en-stock">En stock</p>
+      </article>
+      <article class="produit" data-id="25" data-categorie="Livres">
+        <img src="images/produit_25.jpg" alt="Statistiques pour débutants">
+        <h3 class="nom"><a href="produit.html?id=25">Statistiques pour débutants</a></h3>
+        <p class="categorie">Livres</p>
+        <div class="bloc-prix"><span class="prix">29,00 €</span></div>
+        <div class="note" data-note="3.6" title="3.6 sur 5">★★★★☆</div><span class="nb-avis">(156 avis)</span>
+        <p class="stock en-stock">En stock</p>
+      </article>
+      <article class="produit" data-id="26" data-categorie="Livres">
+        <img src="images/produit_26.jpg" alt="Apprendre SQL">
+        <h3 class="nom"><a href="produit.html?id=26">Apprendre SQL</a></h3>
+        <p class="categorie">Livres</p>
+        <div class="bloc-prix"><span class="prix">32,00 €</span></div>
+        <div class="note" data-note="4.6" title="4.6 sur 5">★★★★★</div><span class="nb-avis">(153 avis)</span>
+        <p class="stock en-stock">En stock</p>
+      </article>
+      <article class="produit" data-id="27" data-categorie="Livres">
+        <img src="images/produit_27.jpg" alt="Machine Learning avec Python">
+        <h3 class="nom"><a href="produit.html?id=27">Machine Learning avec Python</a></h3>
+        <p class="categorie">Livres</p>
+        <div class="bloc-prix"><span class="prix promo">38,25 €</span> <span class="prix-barre">45,00 €</span> <span class="badge">-15%</span></div>
+        <div class="note" data-note="3.5" title="3.5 sur 5">★★★★☆</div><span class="nb-avis">(42 avis)</span>
+        <p class="stock en-stock">En stock</p>
+      </article>
+      </div>
+      <nav class="pagination">
+        <a href="?page=1" class="page active">1</a>
+        <a href="?page=2" class="page">2</a>
+        <a href="?page=3" class="page">3</a>
+        <a href="?page=2" class="suivant">Suivant &raquo;</a>
+      </nav>
+    </section>
+
+    <section id="nos-magasins">
+      <h2>Nos magasins</h2>
+      <table id="table-magasins">
+        <thead>
+          <tr><th>Magasin</th><th>Ville</th><th>Région</th><th>Adresse</th><th>Téléphone</th><th>Surface</th><th>Ouverture</th><th>Horaires</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Boutique Paris</td><td>Paris</td><td>Île-de-France</td>
+            <td>95 place de la Gare</td><td>02 88 41 34 30</td><td>120 m²</td><td>4 mars 2022</td><td>10h-19h</td>
+          </tr>
+          <tr>
+            <td>Boutique Lyon</td><td>Lyon</td><td>Auvergne-Rhône-Alpes</td>
+            <td>7 rue de la République</td><td>04 71 87 20 63</td><td>250 m²</td><td>13 avril 2015</td><td>10h-19h</td>
+          </tr>
+          <tr>
+            <td>Boutique Marseille</td><td>Marseille</td><td>Provence-Alpes-Côte d&#x27;Azur</td>
+            <td>33 rue du Commerce</td><td>01 75 42 40 60</td><td>180 m²</td><td>30 septembre 2017</td><td>10h-20h</td>
+          </tr>
+          <tr>
+            <td>Boutique Toulouse</td><td>Toulouse</td><td>Occitanie</td>
+            <td>17 avenue Jean Jaurès</td><td>04 47 76 32 18</td><td>120 m²</td><td>25 juillet 2016</td><td>9h30-19h30</td>
+          </tr>
+          <tr>
+            <td>Boutique Lille</td><td>Lille</td><td>Hauts-de-France</td>
+            <td>36 avenue Jean Jaurès</td><td>05 93 88 88 19</td><td>120 m²</td><td>3 août 2022</td><td>10h-19h</td>
+          </tr>
+          <tr>
+            <td>Boutique Bordeaux</td><td>Bordeaux</td><td>Nouvelle-Aquitaine</td>
+            <td>32 rue de la République</td><td>01 18 44 62 67</td><td>400 m²</td><td>15 août 2021</td><td>10h-19h</td>
+          </tr>
+          <tr>
+            <td>Boutique Nantes</td><td>Nantes</td><td>Pays de la Loire</td>
+            <td>17 rue de la République</td><td>02 46 57 77 83</td><td>120 m²</td><td>11 mai 2015</td><td>9h30-19h30</td>
+          </tr>
+          <tr>
+            <td>Boutique Strasbourg</td><td>Strasbourg</td><td>Grand Est</td>
+            <td>67 place de la Gare</td><td>02 67 52 94 98</td><td>180 m²</td><td>19 janvier 2016</td><td>10h-19h</td>
+          </tr>
+          <tr>
+            <td>Boutique Rennes</td><td>Rennes</td><td>Bretagne</td>
+            <td>90 boulevard Victor Hugo</td><td>05 14 12 70 55</td><td>120 m²</td><td>10 août 2017</td><td>10h-19h</td>
+          </tr>
+          <tr>
+            <td>Boutique Nice</td><td>Nice</td><td>Provence-Alpes-Côte d&#x27;Azur</td>
+            <td>9 boulevard Victor Hugo</td><td>01 86 91 19 71</td><td>180 m²</td><td>17 avril 2021</td><td>9h30-19h30</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="derniers-avis">
+      <h2>Derniers avis clients</h2>
+      <ul class="liste-avis">
+        <li class="avis" data-produit="5">
+          <p class="auteur">Awa K. <span class="achat-verifie">Achat vérifié</span></p>
+          <p class="date">Publié le 3 août 2025</p>
+          <p class="note-avis">Note : 5/5</p>
+          <p class="produit-avis">Souris sans fil</p>
+          <blockquote>Excellent, je recommande !</blockquote>
+        </li>
+        <li class="avis" data-produit="24">
+          <p class="auteur">Julie M. <span class="achat-verifie">Achat vérifié</span></p>
+          <p class="date">Publié le 5 juin 2025</p>
+          <p class="note-avis">Note : 5/5</p>
+          <p class="produit-avis">Data Science en pratique</p>
+          <blockquote>Parfait, livré en 48h.</blockquote>
+        </li>
+        <li class="avis" data-produit="3">
+          <p class="auteur">Anonyme <span class="achat-verifie">Achat vérifié</span></p>
+          <p class="date">Publié le 14 janvier 2025</p>
+          <p class="note-avis">Note : 5/5</p>
+          <p class="produit-avis">Écran 27&quot;</p>
+          <blockquote>Excellent, je recommande !</blockquote>
+        </li>
+        <li class="avis" data-produit="20">
+          <p class="auteur">Sophie L. <span class="achat-verifie">Achat vérifié</span></p>
+          <p class="date">Publié le 13 octobre 2025</p>
+          <p class="note-avis">Note : 4/5</p>
+          <p class="produit-avis">Vélo d&#x27;appartement</p>
+          <blockquote>Bon produit, je suis satisfait.</blockquote>
+        </li>
+        <li class="avis" data-produit="3">
+          <p class="auteur">Nicolas P. <span class="achat-verifie">Achat vérifié</span></p>
+          <p class="date">Publié le 9 juillet 2025</p>
+          <p class="note-avis">Note : 4/5</p>
+          <p class="produit-avis">Écran 27&quot;</p>
+          <blockquote>Bon rapport qualité/prix.</blockquote>
+        </li>
+        <li class="avis" data-produit="15">
+          <p class="auteur">Awa K. </p>
+          <p class="date">Publié le 18 février 2025</p>
+          <p class="note-avis">Note : 4/5</p>
+          <p class="produit-avis">Bouilloire</p>
+          <blockquote>Bon produit, je suis satisfait.</blockquote>
+        </li>
+        <li class="avis" data-produit="10">
+          <p class="auteur">Karim B. </p>
+          <p class="date">Publié le 16 janvier 2025</p>
+          <p class="note-avis">Note : 4/5</p>
+          <p class="produit-avis">Coque protection</p>
+          <blockquote>Bon produit, je suis satisfait.</blockquote>
+        </li>
+        <li class="avis" data-produit="16">
+          <p class="auteur">Julie M. </p>
+          <p class="date">Publié le 22 août 2025</p>
+          <p class="note-avis">Note : 5/5</p>
+          <p class="produit-avis">Lampe de bureau</p>
+          <blockquote>Parfait, livré en 48h.</blockquote>
+        </li>
+        <li class="avis" data-produit="10">
+          <p class="auteur">Awa K. <span class="achat-verifie">Achat vérifié</span></p>
+          <p class="date">Publié le 20 avril 2025</p>
+          <p class="note-avis">Note : 2/5</p>
+          <p class="produit-avis">Coque protection</p>
+          <blockquote>Pas à la hauteur du prix.</blockquote>
+        </li>
+        <li class="avis" data-produit="22">
+          <p class="auteur">Julie M. <span class="achat-verifie">Achat vérifié</span></p>
+          <p class="date">Publié le 16 avril 2025</p>
+          <p class="note-avis">Note : 5/5</p>
+          <p class="produit-avis">Gourde isotherme</p>
+          <blockquote>Parfait, livré en 48h.</blockquote>
+        </li>
+        <li class="avis" data-produit="7">
+          <p class="auteur">Karim B. <span class="achat-verifie">Achat vérifié</span></p>
+          <p class="date">Publié le 26 avril 2025</p>
+          <p class="note-avis">Note : 4/5</p>
+          <p class="produit-avis">Webcam HD</p>
+          <blockquote>Bon rapport qualité/prix.</blockquote>
+        </li>
+        <li class="avis" data-produit="7">
+          <p class="auteur">Anonyme </p>
+          <p class="date">Publié le 16 juin 2025</p>
+          <p class="note-avis">Note : 2/5</p>
+          <p class="produit-avis">Webcam HD</p>
+          <blockquote>Moyen, la livraison a pris 10 jours.</blockquote>
+        </li>
+        <li class="avis" data-produit="23">
+          <p class="auteur">Sophie L. <span class="achat-verifie">Achat vérifié</span></p>
+          <p class="date">Publié le 9 mars 2025</p>
+          <p class="note-avis">Note : 1/5</p>
+          <p class="produit-avis">Python pour les nuls</p>
+          <blockquote>Produit défectueux, retour en cours.</blockquote>
+        </li>
+        <li class="avis" data-produit="7">
+          <p class="auteur">Awa K. <span class="achat-verifie">Achat vérifié</span></p>
+          <p class="date">Publié le 13 novembre 2025</p>
+          <p class="note-avis">Note : 5/5</p>
+          <p class="produit-avis">Webcam HD</p>
+          <blockquote>Parfait, livré en 48h.</blockquote>
+        </li>
+        <li class="avis" data-produit="23">
+          <p class="auteur">Julie M. <span class="achat-verifie">Achat vérifié</span></p>
+          <p class="date">Publié le 20 août 2025</p>
+          <p class="note-avis">Note : 5/5</p>
+          <p class="produit-avis">Python pour les nuls</p>
+          <blockquote>Excellent, je recommande !</blockquote>
+        </li>
+        <li class="avis" data-produit="9">
+          <p class="auteur">Nicolas P. <span class="achat-verifie">Achat vérifié</span></p>
+          <p class="date">Publié le 2 novembre 2025</p>
+          <p class="note-avis">Note : 5/5</p>
+          <p class="produit-avis">Smartphone Pro</p>
+          <blockquote>Parfait, livré en 48h.</blockquote>
+        </li>
+        <li class="avis" data-produit="10">
+          <p class="auteur">Nicolas P. <span class="achat-verifie">Achat vérifié</span></p>
+          <p class="date">Publié le 19 janvier 2025</p>
+          <p class="note-avis">Note : 4/5</p>
+          <p class="produit-avis">Coque protection</p>
+          <blockquote>Bon rapport qualité/prix.</blockquote>
+        </li>
+        <li class="avis" data-produit="7">
+          <p class="auteur">Karim B. </p>
+          <p class="date">Publié le 27 mai 2025</p>
+          <p class="note-avis">Note : 1/5</p>
+          <p class="produit-avis">Webcam HD</p>
+          <blockquote>Très déçu, ne fonctionne plus après une semaine.</blockquote>
+        </li>
+        <li class="avis" data-produit="21">
+          <p class="auteur">Awa K. <span class="achat-verifie">Achat vérifié</span></p>
+          <p class="date">Publié le 4 novembre 2025</p>
+          <p class="note-avis">Note : 2/5</p>
+          <p class="produit-avis">Montre connectée</p>
+          <blockquote>Pas à la hauteur du prix.</blockquote>
+        </li>
+        <li class="avis" data-produit="3">
+          <p class="auteur">Julie M. <span class="achat-verifie">Achat vérifié</span></p>
+          <p class="date">Publié le 7 août 2025</p>
+          <p class="note-avis">Note : 5/5</p>
+          <p class="produit-avis">Écran 27&quot;</p>
+          <blockquote>Excellent, je recommande !</blockquote>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Service client : <a href="mailto:contact@boutique-formation.fr">contact@boutique-formation.fr</a> - 01 23 45 67 89</p>
+    <p>&copy; 2025 Boutique Formation - site fictif créé pour la formation Python</p>
+  </footer>
+</body>
+</html>
